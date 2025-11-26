@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="site-title">Student Biodata</div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Profile Page</a></li>
+                <li><a href="grade.html">Grade Page</a></li>
+            </ul>
+        </nav>
+    </header> 
+
+    <main class="container">
+        <section class="biodata">
+            <div class="profile-picture">
+                <img src="gambar sendiri.jpeg" alt="Profile Picture">
+            </div>
+
+            <div class="data">
+                <h1>Profile Information</h1>
+                <p><strong>Full Name:</strong> Lintang Angrenggani K</p>
+                <p><strong>ID Number:</strong> 202431083</p>
+                <p><strong>Program Study:</strong> Computer Science</p>
+                <p><strong>Gender:</strong> Female</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Complete Identity</h2>
+            <form id="biodata-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Full Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="nim">ID Number</label>
+                    <input type="text" id="nim" name="nim" placeholder="Student ID Number">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="program">Program Study</label>
+                    <input type="text" id="program" name="program" placeholder="Program Study">
+                </div>
+
+                <button type="button" onclick="updateProfile()">Update Profile</button>
+            </form>
+        </section>
+
+        <section class="additional-topics">
+            <h2>Brief Information About Me</h2>
+
+            <form id="topics-form">
+                <div class="form-group">
+                    <label for="hobbies">Hobbies</label>
+                    <input type="text" id="hobbies" name="hobbies" placeholder="Enter your hobbies">
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">Skills</label>
+                    <input type="text" id="skills" name="skills" placeholder="Enter your skills">
+                </div>
+
+                <div class="form-group">
+                    <label for="aspirations">Aspirations</label>
+                    <input type="text" id="aspirations" name="aspirations" placeholder="Enter your aspirations">
+                </div>
+
+                <button type="button" onclick="updateTopics()">Update Topics</button>
+            </form>
+
+            <div id="topics-display">
+                <div class="topic-card">
+                    <h3>Hobbies</h3>
+                    <p id="hobi-text">Reading Books, Playing Table Tennis</p>
+                </div>
+                <div class="topic-card">
+                    <h3>Skills</h3>
+                    <p id="skill-text">Photography, Graphic Design</p>
+                </div>
+                <div class="topic-card">
+                    <h3>Aspirations</h3>
+                    <p id="aspirasi-text">Becoming a Successful Entrepreneur in Technology</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Lintang Angrenggani K &mdash; 202431083 </p>
+    </footer>
+
+    <script>
+        function updateProfile() {
+            const name    = document.getElementById("name").value;
+            const nim     = document.getElementById("nim").value;
+            const gender  = document.getElementById("gender").value;
+            const program = document.getElementById("program").value;
+
+            if (name)    document.querySelector(".data p:nth-child(2)").innerHTML = `<strong>Full Name:</strong> ${name}`;
+            if (nim)     document.querySelector(".data p:nth-child(3)").innerHTML = `<strong>ID Number:</strong> ${nim}`;
+            if (program) document.querySelector(".data p:nth-child(4)").innerHTML = `<strong>Program Study:</strong> ${program}`;
+            if (gender)  document.querySelector(".data p:nth-child(5)").innerHTML = `<strong>Gender:</strong> ${gender}`;
+        }
+
+        function updateTopics() {
+            const hobbies     = document.getElementById("hobbies").value;
+            const skills      = document.getElementById("skills").value;
+            const aspirations = document.getElementById("aspirations").value;
+
+            if (hobbies)     document.getElementById("hobi-text").textContent    = hobbies;
+            if (skills)      document.getElementById("skill-text").textContent   = skills;
+            if (aspirations) document.getElementById("aspirasi-text").textContent = aspirations;
+        }
+    </script>
+</body>
+</html>
